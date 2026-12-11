@@ -48,6 +48,34 @@ python3 ~/.gemini/config/plugins/course-prep/scripts/open_obsidian.py \
   --note "/path/to/course/Vault/Module 1.md"
 ```
 
+## Inline Figures & Diagrams (`scripts/extract_pdf_figure.py`)
+
+When a lesson node or quiz check depends on interpreting a figure, graph, free-body diagram, circuit, or spectrum, `course-prep` bakes the visual directly into `<workspace>/Vault/assets/<slug>.png` and embeds it inline via `![[assets/<slug>.png]]` so it renders right inside Obsidian before you answer:
+
+```bash
+# Find the page of a textbook figure
+python3 ~/.gemini/config/plugins/course-prep/scripts/extract_pdf_figure.py \
+  --pdf "sources/textbook.pdf" \
+  --find "Figure 6.7"
+
+# Extract embedded raster figure(s) from that page into Vault/assets/
+python3 ~/.gemini/config/plugins/course-prep/scripts/extract_pdf_figure.py \
+  --pdf "sources/textbook.pdf" \
+  --page 91 \
+  --out-dir "Vault/assets" \
+  --prefix "cds-fig-6-7"
+
+# Render and crop a vector diagram (requires pdftoppm + Pillow)
+python3 ~/.gemini/config/plugins/course-prep/scripts/extract_pdf_figure.py \
+  --pdf "sources/textbook.pdf" \
+  --page 91 \
+  --out-dir "Vault/assets" \
+  --prefix "fbd-example" \
+  --render --crop 0.1,0.2,0.9,0.6
+```
+
+When no local PDF figure exists (e.g., Mechanics FBDs or fresh practice plots), the tutor generates a clean labeled PNG via Python (`matplotlib` / Pillow) into `Vault/assets/` and embeds it the same way.
+
 ## Automatic Model Routing (Neon ↔ Hydrogen)
 
 Antigravity CLI supports multi-model routing at three levels, all wired into this plugin:
@@ -82,6 +110,7 @@ course-prep/
 │   └── AGENTS.md                   # Cross-course guardrails & model-routing rules
 ├── scripts/
 │   ├── open_obsidian.py            # Registers & opens course Vault/ and Module K.md in Obsidian
+│   ├── extract_pdf_figure.py       # Finds & extracts/renders PDF textbook figures to Vault/assets/
 │   ├── model_phase_advisor.py      # Reads linked `learn` note phase & advises on switches
 │   └── agy-course                  # One-command model-tier launcher (auto / study / deep)
 └── skills/

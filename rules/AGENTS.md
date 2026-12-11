@@ -19,3 +19,14 @@
    - Use **`/module-init`** to automate starting any new module (detect module in `COURSE-SYLLABUS.md` $\to$ extract `quizzes/mod-XX-blueprint.md` yourself via `/browser` if missing $\to$ create, link & auto-open `Vault/Module N.md` in Obsidian $\to$ launch 30-minute `/teach`).
    - Always cite both `sources/chapters/*.md` and `quizzes/mod-XX-blueprint.md` (plus any `mod-XX-diagnostic.md`) in the Obsidian lesson note's `sources:` frontmatter.
    - Keep dependency maps tight (**5–7 high-leverage nodes max**) to fit the 30-minute module sprint, and keep `COURSE-SYLLABUS.md` synced as modules are triaged and passed.
+6. **Bake Required Figures Directly Into Obsidian (`Vault/assets/`):**
+   - Whenever a lesson node, derivation, or quiz check depends on reading a figure, graph, plot, free-body diagram (FBD), vector diagram, circuit, spectrum, or spatial geometry, **NEVER merely refer to it in words** (e.g., "see Fig. 6.7" or "picture a $v(t)$ graph").
+   - Save the image into `<workspace>/Vault/assets/<slug>.png`, inspect it with `read_file` to verify it is sharp and properly cropped, and embed it directly in your reply using Obsidian's native embed syntax:
+     ```markdown
+     ![[assets/<slug>.png]]
+     ```
+     *(Because `learn`'s `md_log.py` hook mirrors your replies verbatim into `Vault/Module N.md`, writing `![[assets/<slug>.png]]` in your message bakes the rendered image inline into the Obsidian note right above your explanation and quiz prompt.)*
+   - **3-Tier Visual Acquisition Order** (always respecting the Strict Integrity Boundary):
+     1. **Local textbook PDF (`sources/*.pdf`):** Extract embedded figures or render/crop vector figures with `python3 "$HOME/.gemini/config/plugins/course-prep/scripts/extract_pdf_figure.py"`.
+     2. **Programmatic teaching/practice diagram:** When no local PDF figure exists (common in Mechanics, Physics, Circuits — e.g., FBDs, $x(t)/v(t)/a(t)$ graphs, force vectors, wave/orbital plots, or fresh transfer checks), generate a clean labeled PNG into `<workspace>/Vault/assets/<slug>.png` via Python (`matplotlib` / Pillow) using fresh practice values (never copying or solving a live graded quiz item). Reserve Mermaid for conceptual dependency maps and flows, not quantitative graphs or FBDs.
+     3. **Open-access web textbook figure:** Download open-access textbook figures (e.g., OpenStax, LibreTexts) directly into `<workspace>/Vault/assets/<slug>.png` when no local PDF exists.

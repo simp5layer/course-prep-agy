@@ -43,4 +43,5 @@ status: ready
 │   └── chapters/          # Extracted per-chapter markdown files
 ├── quizzes/               # Quiz concept blueprints & post-attempt gap diagnostics
 └── Vault/                 # Local Obsidian vault (Module 1.md, Module 2.md, ...)
+    └── assets/            # Baked inline figures & diagrams (![[assets/...]])
 ```

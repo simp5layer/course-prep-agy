@@ -1,8 +1,8 @@
 {
   "name": "course-prep",
   "displayName": "Course Prep",
-  "version": "0.2.0",
-  "description": "Bootstraps an exam-focused active-learning workspace with a local Obsidian Vault/, maps the syllabus, verifies & splits open-access primary textbooks, extracts /browser quiz concept blueprints, automatically opens the course vault and module note in Obsidian, and launches 30-minute /module-init study sprints.",
+  "version": "0.3.0",
+  "description": "Bootstraps an exam-focused active-learning workspace with a local Obsidian Vault/, maps the syllabus, verifies & splits open-access primary textbooks, extracts /browser quiz concept blueprints, bakes required textbook figures & practice diagrams inline into Obsidian notes, automatically opens the course vault and module note in Obsidian, and launches 30-minute /module-init study sprints.",
   "author": {
     "name": "simp5layer",
     "url": "https://github.com/simp5layer"

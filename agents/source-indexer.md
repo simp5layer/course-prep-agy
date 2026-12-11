@@ -25,6 +25,7 @@ derivations.
 2. **Chapter Pre-Briefs:** Before `/teach` starts a module, distill a chapter into:
    - Foundational experimental observations / starting definitions
    - Core equations and exact notation used by the author
+   - Key figures & PDF page numbers (e.g., `Fig. 6.7, p. 91`) so `/module-init` and `/teach` can extract them directly with `extract_pdf_figure.py`
    - Common pitfalls or edge cases noted in the text
 3. **Quiz Diagnostic Formatting:** Structure raw post-attempt feedback (never active quizzes)
    into clean conceptual gap bullets without turning it into an answer-key dump.

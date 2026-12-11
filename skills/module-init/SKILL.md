@@ -38,6 +38,10 @@ Automate starting the next module in a single command so the learner finishes th
    - **Source & Gap Mapping:** which `sources/chapters/*.md` section covers each question,
      explicitly flagging **lecture-only or cross-chapter concepts** missing from the module's
      textbook chapters (inspect that module's lecture video/transcript on demand if needed).
+   - **Visual / Figure Inventory:** explicitly flag every question that requires reading a graph,
+     plot, free-body diagram, circuit, or figure, mapping it to the local textbook figure/page
+     (`sources/<book>.pdf` p. `N`) or noting that a clean practice diagram must be plotted into
+     `<workspace>/Vault/assets/`.
    - **Skip List:** textbook sections/details *not* needed to solve this module's quiz.
    - **30-Minute Sprint Plan:** a tight **5–7 high-leverage nodes** (~15–20 min `/teach` +
      ~10 min learner quiz).
@@ -46,7 +50,7 @@ Automate starting the next module in a single command so the learner finishes th
 
 ## Step 3 — Create, Link & Auto-Open the Local Vault Note (`<workspace>/Vault/Module <K>.md`)
 
-1. Create `<workspace>/Vault/Module <K>.md` from
+1. Create `<workspace>/Vault/assets/` and `<workspace>/Vault/Module <K>.md` from
    `~/.gemini/config/plugins/learn/templates/lesson.md` with:
    - `topic: "Module <K>: <Module Title> (Coursera Mod <M>)"`
    - `phase: objective`
@@ -78,3 +82,9 @@ Automate starting the next module in a single command so the learner finishes th
    Exit Assessment, and the explicit **Skip List** / Out of Scope) for quick confirmation.
 3. Run a rapid probe, lock a tight **5–7 node** dependency map, and teach concisely (~15–20 min)
    so the learner solves the graded quiz independently within the **30-minute total budget**.
+4. **Bake figures inline before visual nodes or quiz checks:** For any visual concept or
+   figure-dependent check, extract the textbook figure via `../../scripts/extract_pdf_figure.py`
+   (or render a clean labeled practice diagram via Python `matplotlib`/Pillow) into
+   `<workspace>/Vault/assets/<slug>.png`, inspect it with `read_file`, and embed
+   `![[assets/<slug>.png]]` directly in your reply so the learner always sees the figure rendered
+   in Obsidian before answering.

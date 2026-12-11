@@ -33,6 +33,7 @@ Before starting `/teach` on a module (once approved by the learner for that acti
 2. Map each question against the module's local `sources/chapters/*.md` files and write `quizzes/mod-XX-blueprint.md` containing:
    - **Per-question conceptual inventory:** question number, topic/concept tested, formula or experimental law involved, and skill required (**zero answers, zero solved numbers, zero answer keys**).
    - **Source & Gap Mapping:** which `sources/chapters/*.md` section covers each item, explicitly flagging **lecture-only or cross-chapter concepts** missing from the module's textbook chapters (inspect that module's lecture/transcript on demand if needed).
+   - **Visual / Figure Inventory:** flag every figure-dependent question (graphs, FBDs, circuits, spectra, spatial diagrams) and map it to its local textbook figure/page or mark a clean practice diagram to generate into `Vault/assets/`.
    - **Skip List:** textbook sections/details *not* tested on this module's quiz so `/teach` can skip them.
    - **30-Minute Sprint Plan:** a tight **5–7 node** dependency focus (~15–20 min `/teach` + ~10 min learner quiz).
 3. Hand off directly to `/teach`, passing both `sources/chapters/*.md` and `quizzes/mod-XX-blueprint.md` in `sources:`.
@@ -47,4 +48,4 @@ After the learner submits an attempt and receives graded feedback (especially if
    - **Observed error / gap pattern:** misconception, sign/unit slip, or missing derivation
    - **Surgical patch node:** concrete fix to teach and verify before retake
 3. Update the `Quiz Score` column in `COURSE-SYLLABUS.md`.
-4. Recalibrate `/teach` with surgical patch nodes, verify transfer on fresh questions, then let the learner retake cleanly.
+4. Recalibrate `/teach` with surgical patch nodes—and if a missed item involved misreading a figure, graph, or diagram, extract or render a clean practice visual into `<workspace>/Vault/assets/<slug>.png`, verify it with `read_file`, and embed `![[assets/<slug>.png]]` inline during the patch—verify transfer on fresh questions, then let the learner retake cleanly.
