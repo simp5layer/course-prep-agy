@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Convenience launcher to start Antigravity CLI with the right Gemini 4 model tier.
+# Usage:
+#   agy-course [auto|study|deep] [extra agy args...]
+set -euo pipefail
+
+MODE="${1:-auto}"
+if [[ $# -gt 0 ]]; then
+  shift
+fi
+
+case "$MODE" in
+  auto|init|plan)
+    # Native multi-model router: Neon for planning/architecture + Hydrogen for fast execution
+    exec agy --model gemini-pro-orchestrator-neon "$@"
+    ;;
+  study|teach|light)
+    # Cost-efficient Gemini 4 model for steady Phase 3 tutoring and refresher modules
+    exec agy --model gemini-4-hydrogen-medium "$@"
+    ;;
+  deep|neon|heavy)
+    # Full Gemini 4 Neon (High) for tough derivations, Phase 0-2 probing/mapping, or recalibration
+    exec agy --model gemini-4-neon-high "$@"
+    ;;
+  -h|--help)
+    echo "Usage: agy-course [auto|study|deep] [agy flags...]"
+    echo "  auto  (default) -> gemini-pro-orchestrator-neon (auto Neon planner + Hydrogen executor)"
+    echo "  study           -> gemini-4-hydrogen-medium     (cost-efficient Phase 3 tutoring)"
+    echo "  deep            -> gemini-4-neon-high           (heavy derivations & Phase 0-2)"
+    exit 0
+    ;;
+  *)
+    # If first arg isn't a mode keyword, default to Orchestrator (Neon) and pass all args through
+    exec agy --model gemini-pro-orchestrator-neon "$MODE" "$@"
+    ;;
+esac

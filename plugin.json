@@ -1,0 +1,17 @@
+{
+  "name": "course-prep",
+  "displayName": "Course Prep",
+  "version": "0.2.0",
+  "description": "Bootstraps an exam-focused active-learning workspace with a local Obsidian Vault/, maps the syllabus, verifies & splits open-access primary textbooks, extracts /browser quiz concept blueprints, automatically opens the course vault and module note in Obsidian, and launches 30-minute /module-init study sprints.",
+  "author": {
+    "name": "simp5layer",
+    "url": "https://github.com/simp5layer"
+  },
+  "homepage": "https://github.com/simp5layer/course-prep-agy",
+  "repository": "https://github.com/simp5layer/course-prep-agy",
+  "suggestedPrompts": [
+    "Initialize this course workspace from a Coursera URL",
+    "Run /module-init to blueprint, open Obsidian, and start the next module",
+    "Diagnose my missed questions from a completed quiz and patch gaps"
+  ]
+}
